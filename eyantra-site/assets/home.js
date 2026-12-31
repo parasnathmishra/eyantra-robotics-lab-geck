@@ -1,0 +1,21 @@
+const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+q('#burger').onclick=()=>q('nav').classList.toggle('open');
+q('.more>button').onclick=e=>{e.stopPropagation();q('.more').classList.toggle('open')};
+document.addEventListener('click',()=>q('.more').classList.remove('open'));
+all('nav a').forEach(a=>a.onclick=()=>q('nav').classList.remove('open'));
+q('#theme').onclick=()=>{const d=document.body.classList.toggle('dark');try{localStorage.setItem('ey-theme',d?'dark':'light')}catch(e){}};
+try{if(localStorage.getItem('ey-theme')==='dark')document.body.classList.add('dark')}catch(e){}
+const words=['Robotics','Embedded Systems','Automation','Computer Vision'];let w=0,n=0,del=false;
+(function type(){const t=words[w];n+=del?-1:1;q('.type').textContent='Learn '+t.slice(0,n);let ms=del?45:90;if(n===t.length){del=true;ms=1400}else if(n===0){del=false;w=(w+1)%words.length}setTimeout(type,ms)})();
+const info=['Students of GEC Kishanganj who want to build.','Small teams, hands-on sessions and real projects.','Beginners are welcome. Start from the basics.','Ask the lab team about any fee or kit cost.'];
+all('.tabs button').forEach((b,i)=>b.onclick=()=>{all('.tabs button').forEach(x=>x.classList.toggle('on',x===b));q('#info').textContent=info[i]});
+all('.row').forEach(r=>r.innerHTML+=r.innerHTML);
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.1});
+all('h2,.box,.card').forEach(el=>{el.classList.add('rv');io.observe(el)});
+addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;q('#bar').style.width=scrollY/h*100+'%';q('#up').classList.toggle('show',scrollY>500)});
+q('#up').onclick=()=>scrollTo(0,0);
+const links=all('nav>a[href^="#"]');
+addEventListener('scroll',()=>{let id='home';all('section[id]').forEach(s=>{if(s.getBoundingClientRect().top<150)id=s.id});links.forEach(a=>a.classList.toggle('act',a.hash==='#'+id))});
+q('#search').onkeydown=e=>{const v=e.target.value.trim().toLowerCase();if(e.key!=='Enter'||!v)return;const hit=all('section .card,section h2,section .tags span,details').find(x=>x.textContent.toLowerCase().includes(v));if(hit){hit.scrollIntoView({block:'center'})}else{e.target.value='';e.target.placeholder='No match found'}};
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();q('#search').focus()}});
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const end=+e.target.dataset.n;let c=0;const t=setInterval(()=>{e.target.textContent=++c;if(c>=end)clearInterval(t)},100)}));all('[data-n]').forEach(x=>co.observe(x));
